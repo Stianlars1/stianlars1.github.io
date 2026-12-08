@@ -55,8 +55,11 @@ async function fetchRepositories() {
     try {
         showLoading(elements.reposContainer);
         
-        const response = await fetch(`${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`);
-        const repos = await response.json();
+        const response = await fetch(`${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=30`);
+        const allRepos = await response.json();
+        const repos = allRepos
+            .filter(repo => !/^tinify(?:-|$)/i.test(repo.name))
+            .slice(0, 6);
         
         elements.reposContainer.innerHTML = '';
         
